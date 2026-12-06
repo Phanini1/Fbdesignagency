@@ -1514,7 +1514,18 @@ html.fb-personalisation-locked body .elementor {
     const placeholder = $('fb-preview-placeholder');
 
     if (imageUrl && (/^https?:\/\//i.test(imageUrl) || imageUrl.startsWith('/'))) {
+      const browserContent = previewImage.closest('.fb-browser-content');
+      const fitPreviewToImage = function () {
+        if (browserContent && previewImage.naturalWidth && previewImage.naturalHeight) {
+          /* Match the laptop display to the uploaded screenshot ratio. */
+          browserContent.style.aspectRatio = previewImage.naturalWidth + ' / ' + previewImage.naturalHeight;
+          browserContent.style.height = 'auto';
+          browserContent.style.minHeight = '0';
+        }
+      };
+      previewImage.onload = fitPreviewToImage;
       previewImage.src = imageUrl;
+      if (previewImage.complete) fitPreviewToImage();
       previewImage.style.display = 'block';
       placeholder.style.display = 'none';
     } else {
@@ -6128,7 +6139,7 @@ html.fb-personalisation-locked body .elementor {
           <div class="fb-project-browser">
             <div class="fb-browser-controls">
               <i></i><i></i><i></i>
-              <span>WEBSITE PREVIEW</span>
+              <span>PORTFOLIO / WORKS DONE</span>
             </div>
 
             <img
@@ -6157,7 +6168,7 @@ html.fb-personalisation-locked body .elementor {
           <div class="fb-project-browser">
             <div class="fb-browser-controls">
               <i></i><i></i><i></i>
-              <span>WEBSITE PREVIEW</span>
+              <span>PORTFOLIO / WORKS DONE</span>
             </div>
 
             <img
@@ -6186,7 +6197,7 @@ html.fb-personalisation-locked body .elementor {
           <div class="fb-project-browser">
             <div class="fb-browser-controls">
               <i></i><i></i><i></i>
-              <span>WEBSITE PREVIEW</span>
+              <span>PORTFOLIO / WORKS DONE</span>
             </div>
 
             <img
@@ -6215,7 +6226,7 @@ html.fb-personalisation-locked body .elementor {
           <div class="fb-project-browser">
             <div class="fb-browser-controls">
               <i></i><i></i><i></i>
-              <span>WEBSITE PREVIEW</span>
+              <span>PORTFOLIO / WORKS DONE</span>
             </div>
 
             <img
@@ -6244,7 +6255,7 @@ html.fb-personalisation-locked body .elementor {
           <div class="fb-project-browser">
             <div class="fb-browser-controls">
               <i></i><i></i><i></i>
-              <span>WEBSITE PREVIEW</span>
+              <span>PORTFOLIO / WORKS DONE</span>
             </div>
 
             <img
@@ -6273,7 +6284,7 @@ html.fb-personalisation-locked body .elementor {
           <div class="fb-project-browser">
             <div class="fb-browser-controls">
               <i></i><i></i><i></i>
-              <span>WEBSITE PREVIEW</span>
+              <span>PORTFOLIO / WORKS DONE</span>
             </div>
 
             <img
@@ -8539,34 +8550,49 @@ html.fb-personalisation-locked body .elementor {
 
 
 /* =====================================================
-   FINAL VISUAL REFINEMENTS — 6 DEC 2026
-   - Header logo enlarged by 50%
-   - Hero preview shows the complete screenshot
-   - Founder badge uses the actual FB Designs logo
-   - Portfolio screenshots show the complete image
+   FINAL VISUAL REFINEMENTS — CONSOLIDATED
+   - Masthead logo enlarged a further 60% from the previous version
+   - Hero laptop display follows the actual screenshot aspect ratio
+   - Founder badge uses the supplied FB Designs logo
+   - Portfolio cards show each complete screenshot without fixed-height cropping
 ===================================================== */
+.fb-proposal-masthead {
+  min-height: 112px;
+}
 .fb-proposal-brand {
-  width: 231px !important; /* 154px + 50% */
-  min-height: 72px !important;
-  padding: 7px 15px !important;
+  width: 370px !important; /* previous 231px × 1.60 */
+  min-height: 96px !important;
+  padding: 8px 18px !important;
 }
 .fb-proposal-brand img {
-  max-width: 198px !important; /* 132px + 50% */
-  max-height: 60px !important; /* 40px + 50% */
+  max-width: 317px !important; /* previous 198px × 1.60 */
+  max-height: 96px !important; /* previous 60px × 1.60 */
 }
 
-/* Hero website preview: contain the full screenshot within the laptop display. */
+/* Let the laptop screen adapt to the actual screenshot ratio. */
+#fb-rhino-hero .fb-browser-content {
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 1901 / 850;
+  overflow: hidden;
+  background: #151515;
+}
 #fb-rhino-hero #fb-preview-image {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain !important;
   object-position: center center !important;
+  background: transparent;
 }
 
-/* Founder portrait: display the supplied logo instead of the typed FB. mark. */
+/* Founder portrait badge: use the real logo, not typed initials. */
 #fb-founder-portfolio .fb-founder-photo-mark {
   width: 92px;
   height: 58px;
   padding: 5px;
-  background: rgba(255,255,255,.86);
+  background: rgba(255,255,255,.9);
   border-radius: 6px;
 }
 #fb-founder-portfolio .fb-founder-photo-mark img {
@@ -8576,39 +8602,61 @@ html.fb-personalisation-locked body .elementor {
   object-fit: contain;
 }
 
-/* Portfolio: preserve each complete website mockup; never crop its edges. */
+/* Portfolio images: preserve natural dimensions and show the full mockup. */
 #fb-website-portfolio .fb-project-browser {
   background: #EDECE7;
 }
 #fb-website-portfolio .fb-project-browser img {
   display: block !important;
   width: 100% !important;
-  height: 270px !important;
-  max-height: 270px !important;
+  height: auto !important;
+  max-height: none !important;
   object-fit: contain !important;
   object-position: center center !important;
   background: #EDECE7;
 }
 
 @media (max-width: 767px) {
+  .fb-proposal-masthead {
+    min-height: 112px;
+    padding: 10px 14px;
+    gap: 5px;
+    flex-direction: column;
+    justify-content: center;
+  }
   .fb-proposal-brand {
-    width: 177px !important; /* mobile width enlarged by 50% */
-    min-height: 60px !important;
+    width: 283px !important; /* previous mobile 177px × 1.60 */
+    min-height: 76px !important;
+    padding: 5px 10px !important;
   }
   .fb-proposal-brand img {
-    max-width: 156px !important;
-    max-height: 48px !important;
+    max-width: 250px !important; /* previous mobile 156px × 1.60 */
+    max-height: 77px !important; /* previous mobile 48px × 1.60 */
   }
-  #fb-website-portfolio .fb-project-browser img {
-    height: 235px !important;
-    max-height: 235px !important;
-    object-fit: contain !important;
+  .fb-proposal-masthead-label {
+    font-size: 8px;
+    letter-spacing: .7px;
+    max-width: none;
+    text-align: center;
+    line-height: 1.35;
+  }
+  #fb-rhino-hero .fb-browser-content {
+    aspect-ratio: 1901 / 850;
   }
   #fb-founder-portfolio .fb-founder-photo-mark {
     right: 8px;
     bottom: 28px;
     width: 78px;
     height: 50px;
+  }
+}
+
+@media (max-width: 360px) {
+  .fb-proposal-brand {
+    width: min(283px, calc(100vw - 28px)) !important;
+  }
+  .fb-proposal-brand img {
+    max-width: min(250px, calc(100vw - 60px)) !important;
   }
 }
 
