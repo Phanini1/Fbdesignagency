@@ -319,7 +319,7 @@ html.fb-personalisation-locked body .elementor {
   popup.innerHTML = `
     <div class="fb-popup-card">
 
-      <div class="fb-popup-brand"><img src="https://fbdesignagency.com/wp-content/uploads/2026/01/Black-logo-no-background-1-scaled.png" alt="FB Designs" loading="eager"></div>
+      <div class="fb-popup-brand"><img src="/images/fb-logo-black.png" alt="FB Designs" loading="eager"></div>
 
       <div class="fb-popup-eyebrow">
         YOUR BUSINESS. YOUR BRAND. YOUR WEBSITE.
@@ -652,7 +652,7 @@ html.fb-personalisation-locked body .elementor {
 <!-- FB DESIGNS — PROPOSAL MASTHEAD -->
 <div class="fb-proposal-masthead" aria-label="FB Designs proposal">
   <a class="fb-proposal-brand" href="https://fbdesignagency.com/" target="_blank" rel="noopener" aria-label="FB Designs home">
-    <img src="https://fbdesignagency.com/wp-content/uploads/2026/01/Black-logo-no-background-1-scaled.png" alt="FB Designs">
+    <img src="/images/fb-logo-black.png" alt="FB Designs">
   </a>
   <span class="fb-proposal-masthead-label">A PERSONALISED WEBSITE PROPOSAL</span>
   <span class="fb-proposal-masthead-index">DESIGN · BUILD · GROW</span>
@@ -672,8 +672,8 @@ html.fb-personalisation-locked body .elementor {
 <section
   id="fb-rhino-hero"
   class="fb-personalised-content"
-  data-preview-image=""
-  data-preview-url=""
+  data-preview-image="/images/hero-website-preview.png"
+  data-preview-url="https://royaleshine.co.uk/"
 >
   <div class="fb-hero-container">
 
@@ -1512,7 +1512,7 @@ html.fb-personalisation-locked body .elementor {
     const previewImage = $('fb-preview-image');
     const placeholder = $('fb-preview-placeholder');
 
-    if (imageUrl && /^https?:\/\//i.test(imageUrl)) {
+    if (imageUrl && (/^https?:\/\//i.test(imageUrl) || imageUrl.startsWith('/'))) {
       previewImage.src = imageUrl;
       previewImage.style.display = 'block';
       placeholder.style.display = 'none';
@@ -5285,7 +5285,7 @@ html.fb-personalisation-locked body .elementor {
 
           <div class="fb-founder-photo">
             <img
-              src="https://fbdesignagency.com/wp-content/uploads/2026/11/FINAL.jpeg"
+              src="/images/founder.webp.jpeg"
               alt="Farouk, founder of FB Designs"
               loading="lazy"
             >
@@ -6118,7 +6118,7 @@ html.fb-personalisation-locked body .elementor {
             </div>
 
             <img
-              src="https://fbdesignagency.com/wp-content/uploads/2026/03/13.png"
+              src="/images/precise-cleaning.png"
               alt="Precise Cleaning Solution website by FB Designs"
               loading="lazy">
           </div>
@@ -6147,7 +6147,7 @@ html.fb-personalisation-locked body .elementor {
             </div>
 
             <img
-              src="https://fbdesignagency.com/wp-content/uploads/2026/03/8.png"
+              src="/images/master-cleaning.png"
               alt="Master Cleaning Service website by FB Designs"
               loading="lazy">
           </div>
@@ -6176,7 +6176,7 @@ html.fb-personalisation-locked body .elementor {
             </div>
 
             <img
-              src="https://fbdesignagency.com/wp-content/uploads/2026/03/7.png"
+              src="/images/ren-cleaning.png.png"
               alt="Ren Cleaning website by FB Designs"
               loading="lazy">
           </div>
@@ -6205,7 +6205,7 @@ html.fb-personalisation-locked body .elementor {
             </div>
 
             <img
-              src="https://fbdesignagency.com/wp-content/uploads/2026/03/2.png"
+              src="/images/sys-maintenance.png"
               alt="Sys Maintenance website by FB Designs"
               loading="lazy">
           </div>
@@ -6234,7 +6234,7 @@ html.fb-personalisation-locked body .elementor {
             </div>
 
             <img
-              src="https://fbdesignagency.com/wp-content/uploads/2026/03/12.png"
+              src="/images/hydro-edge.png"
               alt="Hydro Edge website by FB Designs"
               loading="lazy">
           </div>
@@ -6263,7 +6263,7 @@ html.fb-personalisation-locked body .elementor {
             </div>
 
             <img
-              src="https://fbdesignagency.com/wp-content/uploads/2026/03/14.png"
+              src="/images/asc-cleaning.png"
               alt="ASC Cleaning Service website by FB Designs"
               loading="lazy">
           </div>
@@ -7652,8 +7652,8 @@ html.fb-personalisation-locked body .elementor {
       <span class="fbi-testimonial-copy"><strong>Yes, I'd be happy to provide a video testimonial.</strong><small>I'll share my genuine experience after the website is completed. My feedback does not have to be positive.</small></span>
     </label>
     <div class="fbi-testimonial-result">
-      <div><span>YOUR TESTIMONIAL SETUP PRICE</span><strong id="fbi-testimonial-price">£105</strong></div>
-      <span id="fbi-testimonial-saving">SAVE £70</span>
+      <div><span>YOUR TESTIMONIAL SETUP PRICE</span><strong id="fbi-testimonial-price">£253.00</strong></div>
+      <span id="fbi-testimonial-saving">SAVE £247.00</span>
     </div>
     <small class="fbi-testimonial-terms">This is an optional one-time offer. Any use of your testimonial in our marketing will require your permission and approval.</small>
   </div>
@@ -7662,13 +7662,13 @@ html.fb-personalisation-locked body .elementor {
   <div class="fbi-investment">
     <div class="fbi-investment-heading"><span>03 / YOUR INVESTMENT</span><span>✦</span></div>
     <div class="fbi-price-comparison">
-      <div class="fbi-standard-price"><span>STANDARD SETUP VALUE</span><del id="fbi-standard-total">£225</del><small>One-time setup</small></div>
-      <div class="fbi-current-price"><span id="fbi-price-label">EXCLUSIVE CALL PRICE</span><strong id="fbi-setup-total">£175</strong><small>One-time setup</small></div>
+      <div class="fbi-standard-price"><span>STANDARD SETUP VALUE</span><del id="fbi-standard-total">£500.00</del><small>One-time setup</small></div>
+      <div class="fbi-current-price"><span id="fbi-price-label">EXCLUSIVE CALL PRICE</span><strong id="fbi-setup-total">£326.25</strong><small>One-time setup</small></div>
     </div>
     <div class="fbi-price-divider"></div>
     <div class="fbi-price-row"><div><span>MONTHLY WEBSITE MAINTENANCE</span><small>£15 base + £3.75 per additional page</small></div><strong id="fbi-monthly-total">£15.00<small>/mo</small></strong></div>
     <div class="fbi-price-row"><div><span>PROJECT DEPOSIT</span><small>Deducted from your setup fee</small></div><strong>£15</strong></div>
-    <div class="fbi-balance"><span>REMAINING SETUP BALANCE</span><strong id="fbi-balance-total">£160</strong></div>
+    <div class="fbi-balance"><span>REMAINING SETUP BALANCE</span><strong id="fbi-balance-total">£238.75</strong></div>
   </div>
 
   <!-- DIRECT PDF DOWNLOAD -->
@@ -7851,9 +7851,9 @@ html.fb-personalisation-locked body .elementor {
   const $=selector=>section.querySelector(selector);
 
   /* PRICING RULES */
-  const STANDARD_SETUP=225;
-  const CALL_SETUP=175;
-  const TESTIMONIAL_SETUP=105;
+  const STANDARD_SETUP=500;
+  const CALL_SETUP=326.25;
+  const TESTIMONIAL_SETUP=253;
   const DEPOSIT=15;
   const BASE_MRR=15;
   const EXTRA_PAGE_SETUP=7;
@@ -7925,18 +7925,18 @@ html.fb-personalisation-locked body .elementor {
     $('#fbi-extra-setup').textContent=money(result.additionalSetup);
     $('#fbi-extra-monthly').textContent=money(result.additionalMonthly,2);
 
-    $('#fbi-testimonial-price').textContent=money(TESTIMONIAL_SETUP+result.additionalSetup);
-    $('#fbi-testimonial-saving').textContent='SAVE '+money(result.saving);
+    $('#fbi-testimonial-price').textContent=money(TESTIMONIAL_SETUP+result.additionalSetup,2);
+    $('#fbi-testimonial-saving').textContent='SAVE '+money(result.saving,2);
 
-    $('#fbi-standard-total').textContent=money(STANDARD_SETUP+result.additionalSetup);
-    $('#fbi-setup-total').textContent=money(result.setupTotal);
+    $('#fbi-standard-total').textContent=money(STANDARD_SETUP+result.additionalSetup,2);
+    $('#fbi-setup-total').textContent=money(result.setupTotal,2);
 
     $('#fbi-price-label').textContent=result.testimonialSelected
       ?'VIDEO TESTIMONIAL OFFER'
       :'EXCLUSIVE CALL PRICE';
 
     $('#fbi-monthly-total').innerHTML=money(result.monthlyTotal,2)+'<small>/mo</small>';
-    $('#fbi-balance-total').textContent=money(result.remainingBalance);
+    $('#fbi-balance-total').textContent=money(result.remainingBalance,2);
 
     section.dataset.proposal=JSON.stringify(result);
   }
