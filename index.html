@@ -6143,7 +6143,7 @@ html.fb-personalisation-locked body .elementor {
             </div>
 
             <img
-              src="/precise-cleaning.png"
+              src="./precise-cleaning.png"
               alt="Precise Cleaning Solution website by FB Designs"
               loading="lazy">
           </div>
@@ -6172,7 +6172,7 @@ html.fb-personalisation-locked body .elementor {
             </div>
 
             <img
-              src="/master-cleaning.png"
+              src="./master-cleaning.png"
               alt="Master Cleaning Service website by FB Designs"
               loading="lazy">
           </div>
@@ -6201,7 +6201,7 @@ html.fb-personalisation-locked body .elementor {
             </div>
 
             <img
-              src="/ren-cleaning.png.png"
+              src="./ren-cleaning.png.png"
               alt="Ren Cleaning website by FB Designs"
               loading="lazy">
           </div>
@@ -6230,7 +6230,7 @@ html.fb-personalisation-locked body .elementor {
             </div>
 
             <img
-              src="/sys-maintenance.png"
+              src="./sys-maintenance.png"
               alt="Sys Maintenance website by FB Designs"
               loading="lazy">
           </div>
@@ -6259,7 +6259,7 @@ html.fb-personalisation-locked body .elementor {
             </div>
 
             <img
-              src="/hydro-edge.png"
+              src="./hydro-edge.png"
               alt="Hydro Edge website by FB Designs"
               loading="lazy">
           </div>
@@ -6288,7 +6288,7 @@ html.fb-personalisation-locked body .elementor {
             </div>
 
             <img
-              src="/asc-cleaning.png"
+              src="./asc-cleaning.png"
               alt="ASC Cleaning Service website by FB Designs"
               loading="lazy">
           </div>
@@ -8660,6 +8660,533 @@ html.fb-personalisation-locked body .elementor {
   }
 }
 
+</style>
+
+
+
+<!-- FB DESIGNS: PORTFOLIO SECTION VISUAL REFINEMENT -->
+<style>
+/* A considered editorial layout for the portfolio showcase */
+#fb-website-portfolio {
+  --portfolio-ink: #171916;
+  --portfolio-muted: #686d65;
+  --portfolio-line: #dedfd8;
+  --portfolio-paper: #f7f7f3;
+  --portfolio-green: var(--founder-primary, #61B63C);
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 1600px !important;
+  margin: 0 auto !important;
+  padding: clamp(54px, 7vw, 104px) clamp(20px, 4.8vw, 76px) clamp(48px, 6vw, 82px) !important;
+  color: var(--portfolio-ink) !important;
+  background: var(--portfolio-paper) !important;
+  font-family: 'Inter Tight', Inter, Arial, sans-serif !important;
+}
+#fb-website-portfolio *,
+#fb-website-portfolio *::before,
+#fb-website-portfolio *::after { box-sizing: border-box; }
+
+#fb-website-portfolio .fb-portfolio-heading {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 360px) !important;
+  align-items: end !important;
+  gap: 32px !important;
+  margin: 0 0 clamp(28px, 3.2vw, 46px) !important;
+}
+#fb-website-portfolio .fb-founder-eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 0 15px !important;
+  color: #73796e !important;
+  font-family: 'Fragment Mono', monospace !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  letter-spacing: .16em !important;
+  line-height: 1.5 !important;
+  text-transform: uppercase !important;
+}
+#fb-website-portfolio .fb-founder-eyebrow::before {
+  content: '' !important;
+  display: inline-block !important;
+  width: 25px !important;
+  height: 2px !important;
+  background: var(--portfolio-green) !important;
+}
+#fb-website-portfolio .fb-portfolio-heading h2 {
+  margin: 0 !important;
+  color: var(--portfolio-ink) !important;
+  font-family: 'Climate Crisis', 'Arial Black', sans-serif !important;
+  font-size: clamp(34px, 4.6vw, 64px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.045em !important;
+  line-height: 1.04 !important;
+}
+#fb-website-portfolio .fb-portfolio-heading h2 span {
+  color: var(--portfolio-green) !important;
+}
+#fb-website-portfolio .fb-portfolio-heading > p {
+  max-width: 360px !important;
+  margin: 0 0 5px auto !important;
+  color: var(--portfolio-muted) !important;
+  font-family: 'Inter Tight', Inter, Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.75 !important;
+}
+
+#fb-website-portfolio .fb-portfolio-carousel {
+  position: relative !important;
+  padding: 0 !important;
+}
+#fb-website-portfolio .fb-portfolio-track {
+  display: grid !important;
+  grid-auto-flow: column !important;
+  grid-auto-columns: calc((100% - 40px) / 3) !important;
+  gap: 20px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 4px 2px 14px !important;
+  scroll-snap-type: x mandatory !important;
+  scroll-behavior: smooth !important;
+  scrollbar-width: none !important;
+}
+#fb-website-portfolio .fb-portfolio-track::-webkit-scrollbar { display: none !important; }
+#fb-website-portfolio .fb-portfolio-slide {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid var(--portfolio-line) !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 18px rgba(25, 30, 20, .035) !important;
+  scroll-snap-align: start !important;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease !important;
+}
+#fb-website-portfolio .fb-portfolio-slide:hover {
+  transform: translateY(-5px) !important;
+  border-color: #c9cec0 !important;
+  box-shadow: 0 18px 38px rgba(25, 30, 20, .09) !important;
+}
+#fb-website-portfolio .fb-project-image-wrap {
+  position: relative !important;
+  padding: 14px !important;
+  background: linear-gradient(145deg, #eff0e9 0%, #e6e9df 100%) !important;
+}
+#fb-website-portfolio .fb-project-browser {
+  overflow: hidden !important;
+  border: 1px solid rgba(20, 25, 18, .14) !important;
+  border-radius: 8px !important;
+  background: #f3f4ef !important;
+  box-shadow: 0 7px 20px rgba(18, 24, 15, .12) !important;
+}
+#fb-website-portfolio .fb-browser-controls {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 31px !important;
+  padding: 0 12px !important;
+  background: #1d201d !important;
+}
+#fb-website-portfolio .fb-browser-controls i {
+  display: block !important;
+  flex: 0 0 8px !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+}
+#fb-website-portfolio .fb-browser-controls i:first-child { background: #f16d65 !important; }
+#fb-website-portfolio .fb-browser-controls i:nth-child(2) { background: #e9b84e !important; }
+#fb-website-portfolio .fb-browser-controls i:nth-child(3) { background: #65b96d !important; }
+#fb-website-portfolio .fb-browser-controls span {
+  margin-left: 8px !important;
+  color: #c6c9c0 !important;
+  font-family: 'Fragment Mono', monospace !important;
+  font-size: 8px !important;
+  letter-spacing: .12em !important;
+  line-height: 1 !important;
+}
+#fb-website-portfolio .fb-project-browser img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #eef0e9 !important;
+}
+#fb-website-portfolio .fb-project-number {
+  position: absolute !important;
+  right: 25px !important;
+  bottom: 25px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border: 1px solid rgba(255,255,255,.7) !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  background: #1d201d !important;
+  font-family: 'Fragment Mono', monospace !important;
+  font-size: 9px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.14) !important;
+}
+#fb-website-portfolio .fb-project-info {
+  display: flex !important;
+  flex: 1 !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  min-height: 150px !important;
+  padding: 22px 21px 24px !important;
+  background: #fff !important;
+}
+#fb-website-portfolio .fb-project-category {
+  display: block !important;
+  margin: 0 0 10px !important;
+  color: #7a806f !important;
+  font-family: 'Fragment Mono', monospace !important;
+  font-size: 9px !important;
+  letter-spacing: .13em !important;
+  line-height: 1.4 !important;
+}
+#fb-website-portfolio .fb-project-info h3 {
+  margin: 0 0 9px !important;
+  color: #1b1e19 !important;
+  font-family: 'Inter Tight', Inter, Arial, sans-serif !important;
+  font-size: clamp(17px, 1.35vw, 21px) !important;
+  font-weight: 650 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1.25 !important;
+}
+#fb-website-portfolio .fb-project-info p {
+  max-width: 330px !important;
+  margin: 0 !important;
+  color: #777d73 !important;
+  font-family: 'Inter Tight', Inter, Arial, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
+#fb-website-portfolio .fb-portfolio-arrow {
+  position: absolute !important;
+  top: 42% !important;
+  z-index: 4 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 42px !important;
+  height: 42px !important;
+  padding: 0 !important;
+  border: 1px solid var(--portfolio-line) !important;
+  border-radius: 50% !important;
+  color: #252922 !important;
+  background: #fff !important;
+  box-shadow: 0 5px 16px rgba(0,0,0,.09) !important;
+  font-size: 19px !important;
+  cursor: pointer !important;
+  transition: transform .2s ease, background .2s ease, color .2s ease !important;
+}
+#fb-website-portfolio .fb-portfolio-arrow:hover {
+  transform: translateY(-2px) !important;
+  color: #fff !important;
+  background: #20251d !important;
+}
+#fb-website-portfolio .fb-portfolio-arrow:disabled { opacity: .3 !important; cursor: default !important; }
+#fb-website-portfolio .fb-portfolio-prev { left: -21px !important; }
+#fb-website-portfolio .fb-portfolio-next { right: -21px !important; }
+#fb-website-portfolio .fb-portfolio-controls {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 18px !important;
+  padding: 0 2px !important;
+  margin: 15px 0 0 !important;
+}
+#fb-website-portfolio .fb-portfolio-progress {
+  flex: 1 !important;
+  height: 3px !important;
+  overflow: hidden !important;
+  border-radius: 99px !important;
+  background: #dedfd8 !important;
+}
+#fb-website-portfolio .fb-portfolio-progress-bar {
+  display: block !important;
+  height: 100% !important;
+  background: var(--portfolio-green) !important;
+  transition: width .25s ease !important;
+}
+#fb-website-portfolio .fb-portfolio-counter {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  color: #8a8e84 !important;
+  font-family: 'Fragment Mono', monospace !important;
+  font-size: 9px !important;
+  letter-spacing: .08em !important;
+  white-space: nowrap !important;
+}
+#fb-website-portfolio .fb-portfolio-counter strong {
+  color: #20241e !important;
+  font-size: 13px !important;
+}
+#fb-website-portfolio .fb-portfolio-closing {
+  display: flex !important;
+  align-items: center !important;
+  gap: 17px !important;
+  margin: clamp(26px, 4vw, 48px) 0 0 !important;
+  padding: 22px 24px !important;
+  border: 1px solid #e5e6df !important;
+  border-left: 3px solid var(--portfolio-green) !important;
+  border-radius: 0 9px 9px 0 !important;
+  background: #fff !important;
+}
+#fb-website-portfolio .fb-portfolio-closing > span {
+  flex: 0 0 auto !important;
+  color: var(--portfolio-green) !important;
+  font-size: 27px !important;
+  line-height: 1 !important;
+}
+#fb-website-portfolio .fb-portfolio-closing strong {
+  display: block !important;
+  margin: 0 0 5px !important;
+  color: #1c201a !important;
+  font-family: 'Inter Tight', Inter, Arial, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 650 !important;
+}
+#fb-website-portfolio .fb-portfolio-closing p {
+  margin: 0 !important;
+  color: #73796e !important;
+  font-family: 'Inter Tight', Inter, Arial, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+}
+
+@media (max-width: 980px) {
+  #fb-website-portfolio .fb-portfolio-track { grid-auto-columns: calc((100% - 20px) / 2) !important; }
+  #fb-website-portfolio .fb-portfolio-heading { grid-template-columns: 1fr minmax(210px, 300px) !important; }
+}
+@media (max-width: 650px) {
+  #fb-website-portfolio {
+    padding: 54px 18px 48px !important;
+  }
+  #fb-website-portfolio .fb-portfolio-heading {
+    display: block !important;
+    margin-bottom: 25px !important;
+  }
+  #fb-website-portfolio .fb-portfolio-heading h2 { font-size: clamp(34px, 10vw, 48px) !important; }
+  #fb-website-portfolio .fb-portfolio-heading > p {
+    max-width: 100% !important;
+    margin: 15px 0 0 !important;
+    font-size: 13px !important;
+  }
+  #fb-website-portfolio .fb-portfolio-carousel { padding: 0 24px !important; }
+  #fb-website-portfolio .fb-portfolio-track { grid-auto-columns: 100% !important; gap: 13px !important; }
+  #fb-website-portfolio .fb-project-image-wrap { padding: 10px !important; }
+  #fb-website-portfolio .fb-browser-controls { height: 28px !important; }
+  #fb-website-portfolio .fb-project-browser img { aspect-ratio: 16 / 9 !important; }
+  #fb-website-portfolio .fb-project-info { min-height: 128px !important; padding: 18px 16px 20px !important; }
+  #fb-website-portfolio .fb-project-info h3 { font-size: 18px !important; }
+  #fb-website-portfolio .fb-project-info p { font-size: 12px !important; }
+  #fb-website-portfolio .fb-project-number { right: 18px !important; bottom: 18px !important; width: 30px !important; height: 30px !important; }
+  #fb-website-portfolio .fb-portfolio-arrow { width: 32px !important; height: 32px !important; font-size: 16px !important; }
+  #fb-website-portfolio .fb-portfolio-prev { left: -15px !important; }
+  #fb-website-portfolio .fb-portfolio-next { right: -15px !important; }
+  #fb-website-portfolio .fb-portfolio-controls { padding: 0 24px !important; }
+  #fb-website-portfolio .fb-portfolio-closing { align-items: flex-start !important; padding: 17px !important; margin-top: 26px !important; }
+}
+</style>
+
+
+
+<!-- FB DESIGNS — PORTFOLIO COLOUR ENHANCEMENT -->
+<style>
+/* A richer, brighter palette while retaining the premium editorial layout. */
+#fb-website-portfolio {
+  --portfolio-ink:#171b17 !important;
+  --portfolio-muted:#535f55 !important;
+  --portfolio-line:#d9e5d8 !important;
+  --portfolio-paper:#f3f7f1 !important;
+  --portfolio-green:var(--fb-primary-on-light, #397d20) !important;
+  --portfolio-lime:var(--fb-brand-accent, #8bcf4d) !important;
+  --portfolio-gold:#e9b94f !important;
+  position:relative !important;
+  isolation:isolate !important;
+  background:
+    radial-gradient(ellipse at 5% 8%, rgba(97,182,60,.13), transparent 30%),
+    radial-gradient(ellipse at 96% 76%, rgba(233,185,79,.13), transparent 28%),
+    linear-gradient(145deg,#f7faf5 0%,#edf4eb 52%,#fbf8ee 100%) !important;
+}
+#fb-website-portfolio::before {
+  content:"" !important;
+  position:absolute !important;
+  z-index:-1 !important;
+  top:0 !important; left:0 !important; right:0 !important;
+  height:5px !important;
+  background:linear-gradient(90deg,var(--portfolio-green) 0%,var(--portfolio-lime) 48%,var(--portfolio-gold) 100%) !important;
+}
+#fb-website-portfolio .fb-founder-eyebrow {
+  color:var(--portfolio-green) !important;
+  background:rgba(255,255,255,.72) !important;
+  border:1px solid rgba(57,125,32,.15) !important;
+  border-radius:999px !important;
+  padding:8px 13px !important;
+  box-shadow:0 4px 14px rgba(34,76,28,.05) !important;
+}
+#fb-website-portfolio .fb-founder-eyebrow::before {
+  width:8px !important; height:8px !important;
+  border-radius:50% !important;
+  background:var(--portfolio-gold) !important;
+  box-shadow:0 0 0 4px rgba(233,185,79,.17) !important;
+}
+#fb-website-portfolio .fb-portfolio-heading h2 span {
+  color:var(--portfolio-green) !important;
+  text-decoration:underline !important;
+  text-decoration-color:rgba(233,185,79,.9) !important;
+  text-decoration-thickness:5px !important;
+  text-underline-offset:7px !important;
+}
+#fb-website-portfolio .fb-portfolio-heading > p {
+  padding:16px 18px !important;
+  border-left:3px solid var(--portfolio-gold) !important;
+  border-radius:0 10px 10px 0 !important;
+  background:rgba(255,255,255,.72) !important;
+  color:#4e5b50 !important;
+}
+#fb-website-portfolio .fb-portfolio-slide {
+  position:relative !important;
+  border:1px solid #d8e4d5 !important;
+  border-radius:16px !important;
+  background:#fff !important;
+  box-shadow:0 10px 28px rgba(34,66,29,.075) !important;
+}
+#fb-website-portfolio .fb-portfolio-slide::before {
+  content:"" !important;
+  display:block !important;
+  height:4px !important;
+  background:linear-gradient(90deg,var(--portfolio-green),var(--portfolio-lime),var(--portfolio-gold)) !important;
+}
+#fb-website-portfolio .fb-portfolio-slide:hover {
+  border-color:#9fc895 !important;
+  box-shadow:0 22px 46px rgba(34,76,28,.15) !important;
+}
+#fb-website-portfolio .fb-project-image-wrap {
+  padding:15px !important;
+  background:
+    radial-gradient(circle at 12% 15%,rgba(255,255,255,.78),transparent 28%),
+    linear-gradient(135deg,#dcefd7 0%,#e9f2dc 48%,#f8edcf 100%) !important;
+}
+#fb-website-portfolio .fb-project-browser {
+  border:1px solid rgba(31,58,29,.22) !important;
+  border-radius:10px !important;
+  background:#fff !important;
+  box-shadow:0 12px 28px rgba(29,58,27,.17) !important;
+}
+#fb-website-portfolio .fb-browser-controls {
+  height:34px !important;
+  background:linear-gradient(100deg,#18271b 0%,#25392a 100%) !important;
+}
+#fb-website-portfolio .fb-browser-controls span {
+  color:#e7f1e3 !important;
+  font-size:8px !important;
+  letter-spacing:.13em !important;
+}
+#fb-website-portfolio .fb-project-browser img {
+  background:#fff !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+}
+#fb-website-portfolio .fb-project-number {
+  right:24px !important; bottom:24px !important;
+  border:2px solid rgba(255,255,255,.9) !important;
+  color:#fff !important;
+  background:linear-gradient(145deg,var(--portfolio-green),#234f24) !important;
+  box-shadow:0 6px 16px rgba(25,70,25,.25) !important;
+}
+#fb-website-portfolio .fb-project-info {
+  min-height:158px !important;
+  padding:23px 22px 25px !important;
+  background:linear-gradient(180deg,#fff 0%,#fbfdf9 100%) !important;
+}
+#fb-website-portfolio .fb-project-category {
+  display:inline-flex !important;
+  align-items:center !important;
+  padding:6px 9px !important;
+  margin-bottom:12px !important;
+  border:1px solid #d8e9d2 !important;
+  border-radius:5px !important;
+  color:#326e2a !important;
+  background:#edf7e9 !important;
+  font-size:8px !important;
+  font-weight:600 !important;
+}
+#fb-website-portfolio .fb-project-info h3 {
+  color:#172319 !important;
+}
+#fb-website-portfolio .fb-project-info p {
+  color:#5d695e !important;
+}
+#fb-website-portfolio .fb-portfolio-arrow {
+  border:1px solid #d6e5d2 !important;
+  color:#fff !important;
+  background:linear-gradient(145deg,var(--portfolio-green),#244e25) !important;
+  box-shadow:0 7px 18px rgba(37,83,31,.2) !important;
+}
+#fb-website-portfolio .fb-portfolio-arrow:hover {
+  color:#1d291c !important;
+  background:linear-gradient(145deg,#f5d77e,#e9b94f) !important;
+}
+#fb-website-portfolio .fb-portfolio-progress {
+  height:5px !important;
+  background:#dce8d8 !important;
+}
+#fb-website-portfolio .fb-portfolio-progress-bar {
+  border-radius:99px !important;
+  background:linear-gradient(90deg,var(--portfolio-green),var(--portfolio-lime),var(--portfolio-gold)) !important;
+}
+#fb-website-portfolio .fb-portfolio-counter strong {
+  color:var(--portfolio-green) !important;
+}
+#fb-website-portfolio .fb-portfolio-closing {
+  position:relative !important;
+  overflow:hidden !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  border-left:4px solid var(--portfolio-gold) !important;
+  border-radius:10px !important;
+  padding:25px 27px !important;
+  background:linear-gradient(110deg,#18351e 0%,#285a2c 62%,#397d36 100%) !important;
+  box-shadow:0 14px 30px rgba(26,73,29,.16) !important;
+}
+#fb-website-portfolio .fb-portfolio-closing::after {
+  content:"" !important;
+  position:absolute !important;
+  width:190px !important; height:190px !important;
+  right:-60px !important; top:-105px !important;
+  border:1px solid rgba(255,255,255,.15) !important;
+  border-radius:50% !important;
+  box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 44px rgba(255,255,255,.025) !important;
+  pointer-events:none !important;
+}
+#fb-website-portfolio .fb-portfolio-closing > span {
+  color:#f3cf72 !important;
+}
+#fb-website-portfolio .fb-portfolio-closing strong {
+  color:#fff !important;
+}
+#fb-website-portfolio .fb-portfolio-closing p {
+  color:#e0ecdf !important;
+}
+@media(max-width:650px) {
+  #fb-website-portfolio .fb-portfolio-heading > p { padding:13px 14px !important; }
+  #fb-website-portfolio .fb-project-image-wrap { padding:10px !important; }
+  #fb-website-portfolio .fb-project-info { min-height:135px !important; }
+  #fb-website-portfolio .fb-portfolio-closing { padding:19px 17px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #fb-website-portfolio .fb-portfolio-slide,
+  #fb-website-portfolio .fb-portfolio-arrow,
+  #fb-website-portfolio .fb-portfolio-progress-bar { transition:none !important; }
+}
 </style>
 
 </body>
