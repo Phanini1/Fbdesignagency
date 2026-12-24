@@ -296,15 +296,15 @@ window.FB_CONFIG = {
 
   /* ---------- PRICES (in pounds) ---------- */
   pricing: {
-    standardSetup: 500,
+    standardSetup: 250,
     monthlyManagement: 25,
-    additionalPage: 6,          // charged once per page
-    deposit: 35,                // deducted from the setup price, never added
+    additionalPage: 7,          // charged once per page
+    deposit: 25,                // deducted from the setup price, never added
     defaultOffer: 'exclusive',
     offers: {
-      standard:    { label: 'Standard website', setup: 500, note: 'Our regular setup price, available any time.' },
-      exclusive:   { label: 'Exclusive sales-call offer', setup: 350, note: 'For businesses who confirm on this call.' },
-      testimonial: { label: 'Video testimonial offer', setup: 275, note: 'In exchange for an honest video testimonial after completion.' }
+      standard:    { label: 'Standard website', setup: 250, note: 'Our regular setup price, available any time.' },
+      exclusive:   { label: 'Exclusive sales-call offer', setup: 150, note: 'For businesses who confirm on this call.' },
+      testimonial: { label: 'Video testimonial offer', setup: 120, note: 'In exchange for an honest video testimonial after completion.' }
     }
   },
 
@@ -320,7 +320,7 @@ window.FB_CONFIG = {
       split:   { label: 'Split into two payments', enabled: true, approved: false, instalments: 2, planChargePerMonth: 0 },
       spread:  { label: 'Spread over 12 months', enabled: true, approved: false, instalments: 12, planChargePerMonth: 35 }
     },
-    depositUrl: '',             // your £35 payment link (https://...)
+    depositUrl: '',             // your £25 payment link (https://...)
     balanceUrl: '',             // optional payment link for the balance, shown in the PDF
     confirmationUrl: 'https://fbdesignagency.com/proposal-confrimation/' // existing integration, unchanged
   },
@@ -1184,7 +1184,7 @@ window.FB_CONFIG = {
   id="fb-rhino-hero"
   class="fb-personalised-content"
   data-preview-image=""
-  data-preview-url=""
+  data-preview-url="https://classictouch-nine.vercel.app/"
 >
   <div class="fb-hero-container">
 
@@ -2182,7 +2182,36 @@ window.FB_CONFIG = {
       expand.hidden = !hasLink;
     }
 
-    if (imageUrl && /^(https?:\/\/|\/|\.\/)/i.test(imageUrl)) {
+    /* Live website inside the laptop when an https link is set (screenshot otherwise) */
+    const oldFrame = browserContent.querySelector('.fb-live-frame');
+    if (oldFrame) oldFrame.remove();
+    if (window.fbLiveResize) window.removeEventListener('resize', window.fbLiveResize);
+    const live = !!(liveUrl && /^https:\/\//i.test(liveUrl));
+
+    if (live) {
+      previewImage.onload = previewImage.onerror = null;
+      previewImage.removeAttribute('src');
+      previewImage.style.display = 'none';
+      placeholder.style.display = 'none';
+      browserContent.classList.remove('fb-preview-tall');
+      browserContent.style.position = 'relative';
+      browserContent.style.overflow = 'hidden';
+      browserContent.style.aspectRatio = '16 / 10';
+      browserContent.style.height = 'auto';
+      browserContent.style.minHeight = '0';
+      const frame = document.createElement('iframe');
+      frame.className = 'fb-live-frame';
+      frame.title = 'Live website preview';
+      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
+      frame.style.cssText = 'position:absolute;top:0;left:0;width:1280px;height:800px;max-width:none;border:0;transform-origin:0 0;background:#fff';
+      frame.src = liveUrl;
+      browserContent.appendChild(frame);
+      window.fbLiveResize = function () { frame.style.transform = 'scale(' + (browserContent.clientWidth / 1280) + ')'; };
+      window.addEventListener('resize', window.fbLiveResize);
+      if (window.ResizeObserver) new ResizeObserver(window.fbLiveResize).observe(browserContent);
+      window.fbLiveResize();
+      expand.hidden = false;
+    } else if (imageUrl && /^(https?:\/\/|\/|\.\/)/i.test(imageUrl)) {
       previewImage.onload = function () {
         if (!previewImage.naturalWidth) return;
         /* Match the laptop display to the uploaded screenshot ratio.
@@ -7997,7 +8026,7 @@ window.FB_CONFIG = {
         <ol class="fb-journey-steps">
           <li><b>1</b><span>Website demonstration and consultation</span></li>
           <li><b>2</b><span>Choose services and payment arrangement</span></li>
-          <li><b>3</b><span>Pay the <span data-fb-bind="deposit">£35</span> deposit</span></li>
+          <li><b>3</b><span>Pay the <span data-fb-bind="deposit">£25</span> deposit</span></li>
         </ol>
 
         <div class="fb-journey-card-footer">
@@ -8834,7 +8863,7 @@ window.FB_CONFIG = {
       <div class="fbi-quantity-card">
         <div class="fbi-quantity-title"><span class="fbi-quantity-icon">🛠️</span><div><strong>Individual Service Pages</strong><small>A dedicated page for each service you provide. Your Services overview page is already included.</small></div></div>
         <div class="fbi-quantity-row">
-          <div><strong>How many services?</strong><small><span data-fb-bind="page">£6</span> per page, once</small></div>
+          <div><strong>How many services?</strong><small><span data-fb-bind="page">£7</span> per page, once</small></div>
           <div class="fbi-counter">
             <button type="button" data-target="fbi-service-quantity" data-change="-1" aria-label="Fewer service pages">−</button>
             <input type="number" id="fbi-service-quantity" aria-label="Number of service pages" min="0" max="50" value="0" inputmode="numeric">
@@ -8847,7 +8876,7 @@ window.FB_CONFIG = {
       <div class="fbi-quantity-card">
         <div class="fbi-quantity-title"><span class="fbi-quantity-icon">📍</span><div><strong>Location / Areas We Cover Pages</strong><small>Dedicated pages for the towns, cities or areas where your business operates.</small></div></div>
         <div class="fbi-quantity-row">
-          <div><strong>How many locations?</strong><small><span data-fb-bind="page">£6</span> per page, once</small></div>
+          <div><strong>How many locations?</strong><small><span data-fb-bind="page">£7</span> per page, once</small></div>
           <div class="fbi-counter">
             <button type="button" data-target="fbi-location-quantity" data-change="-1" aria-label="Fewer location pages">−</button>
             <input type="number" id="fbi-location-quantity" aria-label="Number of location pages" min="0" max="50" value="0" inputmode="numeric">
@@ -8860,7 +8889,7 @@ window.FB_CONFIG = {
       <div class="fbi-quantity-card">
         <div class="fbi-quantity-title"><span class="fbi-quantity-icon">📄</span><div><strong>Other Standard Pages</strong><small>Know you need more, but not sure what yet? Add the number now and name them later.</small></div></div>
         <div class="fbi-quantity-row">
-          <div><strong>How many pages?</strong><small><span data-fb-bind="page">£6</span> per page, once</small></div>
+          <div><strong>How many pages?</strong><small><span data-fb-bind="page">£7</span> per page, once</small></div>
           <div class="fbi-counter">
             <button type="button" data-target="fbi-other-quantity" data-change="-1" aria-label="Fewer other pages">−</button>
             <input type="number" id="fbi-other-quantity" aria-label="Number of other pages" min="0" max="50" value="0" inputmode="numeric">
@@ -8877,7 +8906,7 @@ window.FB_CONFIG = {
       <div><span>EXTRA SETUP</span><strong id="fbi-extra-setup">£0</strong></div>
       <div hidden><span>MONTHLY INCREASE</span><strong id="fbi-extra-monthly">£0.00</strong></div>
     </div>
-    <p class="fbi-page-note">Each additional standard page is <span data-fb-bind="page">£6</span>, charged once and payable before launch. Advanced custom pages, e-commerce and complex integrations are quoted separately.</p>
+    <p class="fbi-page-note">Each additional standard page is <span data-fb-bind="page">£7</span>, charged once and payable before launch. Advanced custom pages, e-commerce and complex integrations are quoted separately.</p>
   </div>
 
   <!-- OPTIONAL GROWTH SERVICES -->
@@ -8913,8 +8942,8 @@ window.FB_CONFIG = {
       <span class="fbi-testimonial-copy"><strong>Yes, I'd be happy to provide a video testimonial.</strong><small>I'll share my genuine experience after the website is completed. My feedback does not have to be positive.</small></span>
     </label>
     <div class="fbi-testimonial-result">
-      <div><span>YOUR TESTIMONIAL SETUP PRICE</span><strong id="fbi-testimonial-price">£275.00</strong></div>
-      <span id="fbi-testimonial-saving">SAVE £225.00</span>
+      <div><span>YOUR TESTIMONIAL SETUP PRICE</span><strong id="fbi-testimonial-price">£120.00</strong></div>
+      <span id="fbi-testimonial-saving">SAVE £130.00</span>
     </div>
     <small class="fbi-testimonial-terms">This is an optional one-time offer. Any use of your testimonial in our marketing will require your permission and approval.</small>
   </div>
@@ -8923,7 +8952,7 @@ window.FB_CONFIG = {
   <div class="fbi-section" id="fbi-payment">
     <div class="fbi-section-heading">
       <span>06 / HOW YOU'D LIKE TO PAY</span>
-      <span class="fbi-optional-label"><span data-fb-bind="deposit">£35</span> TO START</span>
+      <span class="fbi-optional-label"><span data-fb-bind="deposit">£25</span> TO START</span>
     </div>
     <div class="fbi-method-list" role="radiogroup" aria-label="Payment method" id="fbi-method-list"></div>
     <details class="fbi-fold" id="fbi-other-methods"><summary>OTHER WAYS TO PAY</summary><div class="fbi-method-list" role="radiogroup" aria-label="Other payment methods" id="fbi-method-more"></div></details>
@@ -8933,18 +8962,18 @@ window.FB_CONFIG = {
   <div class="fbi-investment" id="fbi-investment-summary">
     <div class="fbi-investment-heading"><span>07 / YOUR INVESTMENT</span><span>✦</span></div>
     <div class="fbi-price-comparison">
-      <div class="fbi-standard-price"><span>STANDARD SETUP PRICE</span><del id="fbi-standard-total">£500.00</del><small>One-time setup</small></div>
-      <div class="fbi-current-price"><span id="fbi-price-label">EXCLUSIVE SALES-CALL OFFER</span><strong id="fbi-setup-total">£350.00</strong><small>One-time setup</small></div>
+      <div class="fbi-standard-price"><span>STANDARD SETUP PRICE</span><del id="fbi-standard-total">£250.00</del><small>One-time setup</small></div>
+      <div class="fbi-current-price"><span id="fbi-price-label">EXCLUSIVE SALES-CALL OFFER</span><strong id="fbi-setup-total">£150.00</strong><small>One-time setup</small></div>
     </div>
     <div class="fbi-price-divider"></div>
     <div class="fbi-schedule-heading">WHAT YOU PAY, AND WHEN · <span id="fbi-method-name">PAY UPFRONT</span></div>
     <ol class="fbi-schedule" id="fbi-schedule"></ol>
     <p class="fbi-plan-note" id="fbi-plan-note" hidden></p>
-    <div class="fbi-price-row fbi-year-row"><div><span>TOTAL FIRST-YEAR INVESTMENT</span><small>Everything above, added up over 12 months</small></div><strong id="fbi-year-total">£800.00</strong></div>
+    <div class="fbi-price-row fbi-year-row"><div><span>TOTAL FIRST-YEAR INVESTMENT</span><small>Everything above, added up over 12 months</small></div><strong id="fbi-year-total">£450.00</strong></div>
     <details class="fbi-breakdown"><summary>SEE HOW THIS IS WORKED OUT</summary>
       <div class="fbi-ledger" id="fbi-ledger"></div>
-      <div class="fbi-price-row"><div><span>PROJECT DEPOSIT</span><small>Deducted from your total, not an extra charge</small></div><strong id="fbi-deposit-total">£35.00</strong></div>
-      <div class="fbi-balance"><span>OUTSTANDING ONE-TIME BALANCE</span><strong id="fbi-balance-total">£315.00</strong></div>
+      <div class="fbi-price-row"><div><span>PROJECT DEPOSIT</span><small>Deducted from your total, not an extra charge</small></div><strong id="fbi-deposit-total">£25.00</strong></div>
+      <div class="fbi-balance"><span>OUTSTANDING ONE-TIME BALANCE</span><strong id="fbi-balance-total">£125.00</strong></div>
       <div class="fbi-price-row"><div><span>ONGOING MONTHLY PAYMENT</span><small>After your setup is paid</small></div><strong id="fbi-monthly-total">£25.00<small>/mo</small></strong></div>
     </details>
     <a class="fbi-roi-link" href="#fb-roi-calculator" id="fbi-roi-link">COMPARE THIS WITH YOUR ROI NUMBERS ↑</a>
@@ -8975,7 +9004,7 @@ window.FB_CONFIG = {
       <div><dt>Hosting and management</dt><dd><span data-fb-bind="management">£25</span> a month covers the standard managed service: hosting, security, maintenance and support.</dd></div>
       <div><dt>Minor content updates</dt><dd>Included. Think new photos, changed opening hours or a price update.</dd></div>
       <div><dt>Major redesigns</dt><dd>Not included. Quoted as a new piece of work.</dd></div>
-      <div><dt>Additional pages</dt><dd><span data-fb-bind="page">£6</span> each, once, for standard pages. Advanced custom pages are quoted.</dd></div>
+      <div><dt>Additional pages</dt><dd><span data-fb-bind="page">£7</span> each, once, for standard pages. Advanced custom pages are quoted.</dd></div>
       <div><dt>Marketing services</dt><dd>Always optional, and shown separately in your monthly payment.</dd></div>
       <div><dt>Third-party subscriptions</dt><dd>Any outside software or ad spend is separate unless we state otherwise.</dd></div>
     </dl>
@@ -8986,11 +9015,11 @@ window.FB_CONFIG = {
   <div class="fbi-next" id="fbi-closing">
     <span>WHAT HAPPENS NEXT</span>
     <h3>Let's get <em data-fb-bind="business">your business</em> online.</h3>
-    <p>Your <span data-fb-bind="deposit">£35</span> deposit starts the project and comes straight off your total. After that, we do the heavy lifting.</p>
+    <p>Your <span data-fb-bind="deposit">£25</span> deposit starts the project and comes straight off your total. After that, we do the heavy lifting.</p>
     <div class="fbi-close-figures">
       <div><span>YOUR OFFER</span><strong id="fbi-close-offer">Exclusive sales-call offer</strong></div>
-      <div><span>DEPOSIT TODAY</span><strong id="fbi-close-deposit">£35.00</strong></div>
-      <div><span>BEFORE LAUNCH</span><strong id="fbi-close-before">£340.00</strong></div>
+      <div><span>DEPOSIT TODAY</span><strong id="fbi-close-deposit">£25.00</strong></div>
+      <div><span>BEFORE LAUNCH</span><strong id="fbi-close-before">£150.00</strong></div>
       <div><span id="fbi-close-monthly-label">THEN MONTHLY</span><strong id="fbi-close-monthly">£25.00</strong></div>
     </div>
     <ol class="fbi-close-steps">
@@ -8999,7 +9028,7 @@ window.FB_CONFIG = {
       <li><strong>Approve your homepage</strong><span>We finish the rest once you're happy with the direction.</span></li>
       <li><strong>Review, settle and launch</strong><span id="fbi-close-delivery"></span></li>
     </ol>
-    <button type="button" id="fbi-deposit-cta">SECURE MY PROJECT WITH THE <span data-fb-bind="deposit">£35</span> DEPOSIT →</button>
+    <button type="button" id="fbi-deposit-cta">SECURE MY PROJECT WITH THE <span data-fb-bind="deposit">£25</span> DEPOSIT →</button>
     <div id="fbi-deposit-status" aria-live="polite"></div>
     <small>TRAFFIC STRATEGY AND OPTIONAL SERVICES ARE PRICED SEPARATELY.</small>
   </div>
