@@ -438,7 +438,7 @@ window.FB_CONFIG = {
   if (C.country !== 'ng') return;
 
   /* Edit Nigerian prices here (naira). shopUplift: e-commerce costs 30% more. */
-  const NG = { standard: 500000, exclusive: 300000, testimonial: 240000, deposit: 50000, page: 15000, monthly: 15000, shopUplift: 1.3 };
+  const NG = { standard: 500000, exclusive: 300000, testimonial: 240000, deposit: 50000, page: 15000, monthly: 5000, shopUplift: 1.3 };
   const price = v => Math.round(v * (C.shop ? NG.shopUplift : 1));
   const P = C.pricing;
   P.standardSetup = P.offers.standard.setup = price(NG.standard);
@@ -447,15 +447,15 @@ window.FB_CONFIG = {
   P.deposit = price(NG.deposit);
   P.additionalPage = price(NG.page);
   P.monthlyManagement = price(NG.monthly);
-  /* Nigeria: upfront or 3 parts (40% / 30% / 30%); hosting billed every 3 months */
-  C.billingCycle = 3;
+  /* Nigeria: upfront or 3 parts (40% / 30% / 30%); hosting billed every 4 months */
+  C.billingCycle = 4;
   C.payment.methods = {
     upfront: C.payment.methods.upfront,
     parts: { label: 'Pay in 3 parts', enabled: true, approved: true, instalments: 1, planChargePerMonth: 0 }
   };
   C.services.forEach(x => { x.quote = true; delete x.monthly; delete x.oneTime; });
   if (C.shop) C.services = C.services.filter(x => x.id !== 'ecommerce');
-  C.roi.defaultJobValue = 50000;
+  C.roi.defaultJobValue = 50;   // thousands of naira
 })();
 
 (function () {
@@ -606,8 +606,8 @@ window.FB_CONFIG = {
     const cycle = C.billingCycle || 1;
     q.cycle = cycle;
     q.bill = ongoing * cycle;
-    q.per = cycle === 3 ? ' every 3 months' : ' / month';
-    q.perShort = cycle === 3 ? ' /3 months' : '/mo';
+    q.per = cycle > 1 ? ' every ' + cycle + ' months' : ' / month';
+    q.perShort = cycle > 1 ? ' /' + cycle + ' months' : '/mo';
     if (C.country === 'ng') {
       const three = s.method === 'parts';
       const today = three ? Math.round(setup * 0.4) : Math.min(deposit, setup);
@@ -621,10 +621,10 @@ window.FB_CONFIG = {
       q.schedule = [
         { label: 'Today', note: three ? 'First of 3 parts' : 'Deposit, comes off your website price', amount: today },
         { label: 'Before launch', amount: launch,
-          note: moneyShort(second) + (three ? ' second part' : ' rest of website') + (extras ? ' + ' + moneyShort(extras) + ' extras' : '') + ' + ' + moneyShort(q.bill) + ' first 3 months' }
+          note: moneyShort(second) + (three ? ' second part' : ' rest of website') + (extras ? ' + ' + moneyShort(extras) + ' extras' : '') + ' + ' + moneyShort(q.bill) + ' first ' + cycle + ' months' }
       ];
       if (three) q.schedule.push({ label: 'One month after launch', note: 'Final part', amount: third });
-      q.schedule.push({ label: 'Every 3 months after', note: 'Hosting, updates and support', amount: q.bill, each: true });
+      q.schedule.push({ label: 'Every ' + cycle + ' months after', note: 'Hosting, updates and support', amount: q.bill, each: true });
     }
     return q;
   }
@@ -671,8 +671,8 @@ window.FB_CONFIG = {
       const v = text[el.dataset.fbBind];
       if (v !== undefined) el.textContent = v.replace(/–/g, '\u2060–\u2060');   // never break a range across lines
       const after = el.nextSibling;
-      if (C.billingCycle === 3 && el.dataset.fbBind === 'management' && after && after.nodeType === 3) {
-        after.textContent = after.textContent.replace(' monthly management', ' quarterly management').replace(' a month covers', ' every 3 months covers');
+      if (C.billingCycle > 1 && el.dataset.fbBind === 'management' && after && after.nodeType === 3) {
+        after.textContent = after.textContent.replace(' monthly management', ' management every ' + C.billingCycle + ' months').replace(' a month covers', ' every ' + C.billingCycle + ' months covers');
       }
     });
   }
@@ -1300,7 +1300,7 @@ window.FB_CONFIG = {
   id="fb-rhino-hero"
   class="fb-personalised-content"
   data-preview-image=""
-  data-preview-url=""
+  data-preview-url="https://classictouch-nine.vercel.app/"
 >
   <div class="fb-hero-container">
 
@@ -6336,7 +6336,7 @@ window.FB_CONFIG = {
   const FB = window.FBProposal, CFG = window.FB_CONFIG.roi;
 
   const formatMoney = (value) => {
-    if (window.FB_CONFIG.country === 'ng') return FB.moneyShort(FB.pence(Math.round(value) || 0));
+    if (window.FB_CONFIG.country === 'ng') return '₦' + (Math.round(value) || 0).toLocaleString('en-GB') + 'K';
     return new Intl.NumberFormat('en-GB', {
       style: 'currency',
       currency: 'GBP',
@@ -6344,7 +6344,9 @@ window.FB_CONFIG = {
       maximumFractionDigits: 0
     }).format(Math.round(value) || 0);
   };
-  const formatExact = (value) => FB.moneyShort(FB.pence(value));
+  const formatExact = (value) => window.FB_CONFIG.country === 'ng'
+    ? '₦' + (Number(value) || 0).toLocaleString('en-GB', { maximumFractionDigits: 2 }) + 'K'
+    : FB.moneyShort(FB.pence(value));
 
   const formatJobs = (value) => {
     return new Intl.NumberFormat('en-GB', {
@@ -6360,7 +6362,7 @@ window.FB_CONFIG = {
     ['fb-roi-margin', 'fb-roi-margin-output', 'margin', v => formatJobs(v) + '%', 0, 100]
   ];
   const parse = (text) => {
-    const cleaned = String(text).replace(/[£₦,%\s]/g, '');
+    const cleaned = String(text).replace(/[£₦,%\sKk]/g, '');
     return /^\d*\.?\d+$|^\d+\.$/.test(cleaned) ? Number(cleaned) : NaN;
   };
 
@@ -6383,7 +6385,8 @@ window.FB_CONFIG = {
 
   function currentJobValue() {
     const r = FB.state.roi;
-    return r.jobValue !== null ? r.jobValue : (FB.profile().jobValue || CFG.defaultJobValue);
+    const v = r.jobValue !== null ? r.jobValue : (FB.profile().jobValue || CFG.defaultJobValue);
+    return window.FB_CONFIG.country === 'ng' && v >= 1000 ? v / 1000 : v;   // full naira typed in: show as K
   }
 
   function setRoi(patch) {
@@ -6407,8 +6410,9 @@ window.FB_CONFIG = {
     const grossProfit = monthlyRevenue * (r.margin / 100);
 
     // Costs follow the proposal unless typed over
-    const oneOff = r.investment !== null ? r.investment : (quote.firstYear - quote.ongoing * 12) / 100;
-    const monthlyCost = r.monthly !== null ? r.monthly : quote.ongoing / 100;
+    const unit = window.FB_CONFIG.country === 'ng' ? 1000 : 1;
+    const oneOff = r.investment !== null ? r.investment : (quote.firstYear - quote.ongoing * 12) / 100 / unit;
+    const monthlyCost = r.monthly !== null ? r.monthly : quote.ongoing / 100 / unit;
     const net = grossProfit - monthlyCost - r.adBudget;
     const firstYearCost = oneOff + (monthlyCost + r.adBudget) * 12;
     const profitPerCustomer = jobValue * (r.margin / 100);
@@ -6419,8 +6423,8 @@ window.FB_CONFIG = {
       const input = get(slider), text = get(field);
       if (key === 'jobValue') {
         const ng = window.FB_CONFIG.country === 'ng';
-        if (ng) { input.min = 1000; input.step = 1000; }
-        input.max = Math.max(ng ? 1000000 : 2000, Math.ceil(jobValue / 1000) * 1000);
+        if (ng) { input.min = 1; input.step = 1; }
+        input.max = Math.max(ng ? 1000 : 2000, Math.ceil(jobValue / 1000) * 1000);
         get('fb-roi-job-max').previousElementSibling.textContent = formatMoney(Number(input.min));
         get('fb-roi-job-max').textContent = formatMoney(Number(input.max));
       }
@@ -9380,7 +9384,7 @@ window.FB_CONFIG = {
   $('#fbi-offer-grid').innerHTML=Object.keys(CFG.pricing.offers).map(id=>{
     const q=FB.calculate({offer:id});
     return '<label class="fbi-offer"><input type="radio" name="fbi-offer" value="'+id+'"><span class="fbi-offer-name">'+esc(q.offerLabel)+'</span>'+
-      '<strong>'+short(q.setup)+'</strong><small>setup, then '+short(q.management*q.cycle)+(q.cycle===3?' every 3 months':'/month')+'</small>'+
+      '<strong>'+short(q.setup)+'</strong><small>setup, then '+short(q.management*q.cycle)+(q.cycle>1?q.per:'/month')+'</small>'+
       '<em>'+(q.discount>0?'SAVE '+short(q.discount)+' · '+q.discountPercent+'%':'REGULAR PRICE')+'</em>'+
       '<span class="fbi-offer-note">'+esc(CFG.pricing.offers[id].note)+'</span></label>';
   }).join('');
@@ -9428,7 +9432,7 @@ window.FB_CONFIG = {
     rows.push(['Additional pages ('+q.pageCount+' × '+money(q.pageRate)+')',money(q.pagesTotal)]);
     q.oneTimeServices.forEach(s=>rows.push([s.label,money(FB.pence(s.oneTime))]));
     rows.push(['Total one-time charges',money(q.setupTotal),'total']);
-    rows.push([q.cycle===3?'Website management':'Monthly website management',money(q.management*q.cycle)+q.per]);
+    rows.push([q.cycle>1?'Website management':'Monthly website management',money(q.management*q.cycle)+q.per]);
     q.monthlyServices.forEach(s=>rows.push([s.label,money(FB.pence(s.monthly))+' / month']));
     if(q.monthlyServices.length)rows.push(['Total monthly services',money(q.ongoing)+' / month','total']);
     q.quoteServices.forEach(s=>rows.push([s.label,'Quoted separately']));
@@ -9485,7 +9489,7 @@ window.FB_CONFIG = {
     const upfront=FB.calculate({method:'upfront'});
     section.querySelectorAll('[data-method-text]').forEach(el=>{
       const m=FB.calculate({method:el.dataset.methodText});
-      el.textContent=CFG.country==='ng'?m.schedule.map((r,i)=>short(r.amount)+' '+(r.each?'every 3 months':i===0?'today':r.label.toLowerCase())).join('  →  '):m.schedule.map((r,i)=>short(r.amount)+' '+(i===m.schedule.length-1?'a month after':i===0?'today':r.each?'a month, '+r.label.toLowerCase():r.label==='Month 2'?'in month 2':r.label.toLowerCase())).join('  →  ');
+      el.textContent=CFG.country==='ng'?m.schedule.map((r,i)=>short(r.amount)+' '+(r.each?'every '+m.cycle+' months':i===0?'today':r.label.toLowerCase())).join('  →  '):m.schedule.map((r,i)=>short(r.amount)+' '+(i===m.schedule.length-1?'a month after':i===0?'today':r.each?'a month, '+r.label.toLowerCase():r.label==='Month 2'?'in month 2':r.label.toLowerCase())).join('  →  ');
       section.querySelector('[data-method-total="'+m.methodId+'"]').textContent=money(m.firstYear);
       const extra=m.firstYear-upfront.firstYear;
       section.querySelector('[data-method-extra="'+m.methodId+'"]').textContent='first year'+(m.methodId==='upfront'?'':extra>0?' · '+money(extra)+' more':' · no added cost');
@@ -9504,8 +9508,8 @@ window.FB_CONFIG = {
     $('#fbi-year-total').textContent=money(q.firstYear);
     $('#fbi-monthly-total').innerHTML=money(q.bill)+'<small>'+q.perShort+'</small>';
     if(CFG.country==='ng'){
-      $('#fbi-monthly-total').parentElement.querySelector('span').textContent='ONGOING PAYMENT, EVERY 3 MONTHS';
-      $('#fbi-close-monthly-label').textContent='THEN EVERY 3 MONTHS';
+      $('#fbi-monthly-total').parentElement.querySelector('span').textContent='ONGOING PAYMENT, EVERY '+q.cycle+' MONTHS';
+      $('#fbi-close-monthly-label').textContent='THEN EVERY '+q.cycle+' MONTHS';
       document.querySelectorAll('[data-fb-bind="deposit"]').forEach(el=>{el.textContent=short(q.deposit);});
     }
 
@@ -9514,7 +9518,7 @@ window.FB_CONFIG = {
     $('#fbi-close-deposit').textContent=money(q.deposit);
     $('#fbi-close-before').textContent=money(q.beforeLaunch);
     $('#fbi-close-monthly').textContent=money(q.instalments>2?q.months[1]:q.bill);
-    $('#fbi-close-monthly-label').textContent=q.instalments>2?'MONTHS 2–'+q.instalments+', EACH':q.instalments===2?'MONTHLY AFTER MONTH 2':q.cycle===3?'THEN EVERY 3 MONTHS':'THEN MONTHLY';
+    $('#fbi-close-monthly-label').textContent=q.instalments>2?'MONTHS 2–'+q.instalments+', EACH':q.instalments===2?'MONTHLY AFTER MONTH 2':q.cycle>1?'THEN EVERY '+q.cycle+' MONTHS':'THEN MONTHLY';
     $('#fbi-close-delivery').textContent=FB.deliveryText(q);
 
     section.dataset.proposal=JSON.stringify(q);
@@ -9754,7 +9758,7 @@ window.FB_CONFIG = {
       heading('SERVICE TERMS SUMMARY');
       bullets([
         'You own the completed website, subject to full payment and the agreed contract terms.',
-        money(q.management*q.cycle)+(q.cycle===3?' every 3 months':' per month')+' covers hosting, maintenance, minor content updates and technical support.',
+        money(q.management*q.cycle)+(q.cycle>1?q.per:' per month')+' covers hosting, maintenance, minor content updates and technical support.',
         'Major redesigns, advanced custom pages and complex integrations are quoted separately.',
         'Basic on-page SEO is included. Ongoing SEO is a separate optional service. Search rankings and enquiry volumes are not guaranteed.',
         'Basic privacy policy and terms templates are provided as a starting point and do not guarantee regulatory compliance.',
@@ -11108,5 +11112,12 @@ img.fb-ic:hover{scale:1.2;rotate:-8deg}
   }
 })();
 </script>
+<style>
+/* keep long prices (e.g. naira) inside the offer cards */
+@media(min-width:601px){html.fb-ng #fb-investment .fbi-offer-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}}
+html.fb-ng #fb-investment .fbi-offer{min-width:0;container-type:inline-size}
+html.fb-ng #fb-investment .fbi-offer strong{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:28px;font-size:min(30px,15cqi);white-space:nowrap}
+</style>
+<script>if(window.FB_CONFIG&&window.FB_CONFIG.country==='ng')document.documentElement.classList.add('fb-ng');</script>
 </body>
 </html>
