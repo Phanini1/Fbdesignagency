@@ -7445,10 +7445,10 @@ window.FB_CONFIG = {
 
 
 <!-- ==============================================
- FB DESIGNS — LIVE WEBSITE PORTFOLIO CAROUSEL
- Live previews of real sites (no screenshots)
- 3 columns desktop | 2 tablet | 1 mobile
- Edit the PROJECTS list in the script to swap sites
+ FB DESIGNS — PORTFOLIO GRID
+ 4 across desktop | 3 tablet | 2 mobile
+ To add a project: add one line to PROJECTS in the script.
+ A new trade name creates its own filter button.
 ============================================== -->
 
 <div class="fb-portfolio-section" id="fb-website-portfolio">
@@ -7465,28 +7465,11 @@ window.FB_CONFIG = {
     </p>
   </div>
 
-  <div class="fb-portfolio-filter" role="tablist" aria-label="Filter projects">
-    <button type="button" class="is-active" data-filter="all">ALL</button>
-    <button type="button" data-filter="client">CLIENT WEBSITES</button>
-    <button type="button" data-filter="concept">DESIGN CONCEPTS</button>
-  </div>
+  <div class="fb-portfolio-filter" aria-label="Filter projects by trade"></div>
 
-  <div class="fb-portfolio-carousel">
-    <button class="fb-portfolio-arrow fb-portfolio-prev" type="button" aria-label="Previous websites">&#8592;</button>
-    <div class="fb-portfolio-track"></div>
-    <button class="fb-portfolio-arrow fb-portfolio-next" type="button" aria-label="Next websites">&#8594;</button>
-  </div>
+  <div class="fb-portfolio-track"></div>
 
-  <div class="fb-portfolio-controls">
-    <div class="fb-portfolio-progress">
-      <span class="fb-portfolio-progress-bar"></span>
-    </div>
-    <div class="fb-portfolio-counter">
-      <strong class="fb-portfolio-current">01</strong>
-      <span>/</span>
-      <span class="fb-portfolio-total">00 PROJECTS</span>
-    </div>
-  </div>
+  <button type="button" class="fb-portfolio-more">SHOW MORE</button>
 
   <p class="fb-portfolio-disclaimer">
     Client websites are live sites built for paying clients.
@@ -7695,34 +7678,52 @@ window.FB_CONFIG = {
 (function () {
 
   /* ===== EDIT THIS LIST =====
-     type: "client"  = a real paying client's website
-     type: "concept" = a design concept you made for a prospect
-     Put your strongest 6–8 first. */
+     trade: filter button it sits under
+     type:  "client" = paying client, "concept" = design concept */
   const PROJECTS = [
-    { type: "client",  name: "Ren Cleaning",                url: "https://rencleaningltd.co.uk/",                  desc: "Live website for a UK cleaning company." },
-    { type: "client",  name: "Sys Maintenance",             url: "https://sysmaintenance.uk/",                      desc: "Live website for a London property maintenance business." },
-    { type: "concept", name: "ClassicTouch Cleaning",       url: "https://classictouch-nine.vercel.app/",           desc: "Homepage concept for a cleaning business." },
-    { type: "concept", name: "Sterling & Stone Cleaning",   url: "https://sterling-stone-cleaning-co.vercel.app/",  desc: "Premium homepage concept for a cleaning company." },
-    { type: "concept", name: "Prime Shine",                 url: "https://prime-shine-zeta.vercel.app/",            desc: "Homepage concept for a cleaning solutions business." },
-    { type: "concept", name: "Less Mess Cleaning",          url: "https://less-mess.vercel.app/",                   desc: "Homepage concept for a home cleaning service." },
-    { type: "concept", name: "Queen Clean",                 url: "https://queen-clean-ten.vercel.app/",             desc: "Luxury-style homepage concept for a cleaning brand." },
-    { type: "concept", name: "Ritz and Glitz Cleaning",     url: "https://ritz-and-glitz-cleaning-services.vercel.app/", desc: "Homepage concept for a cleaning services company." },
-    { type: "concept", name: "Housekeeper",                 url: "https://housekeeper-sigma.vercel.app/",           desc: "Homepage concept for an end of lease cleaning business." },
-    { type: "concept", name: "Millie's Cleaners",           url: "https://millies-cleaners.vercel.app/",            desc: "Homepage concept for a local cleaning company." }
+    { trade: "Cleaning", type: "client", name: "Ren Cleaning", url: "https://rencleaningltd.co.uk/", desc: "UK cleaning company." },
+    { trade: "Property Maintenance", type: "client", name: "Sys Maintenance", url: "https://sysmaintenance.uk/", desc: "London property maintenance." },
+    { trade: "Plumbing", type: "concept", name: "Plumbix", url: "https://plumbix-lilac.vercel.app/", desc: "Plumbing in London." },
+    { trade: "Cleaning", type: "concept", name: "Sterling & Stone Cleaning", url: "https://sterling-stone-cleaning-co.vercel.app/", desc: "Home and business cleaning, UK." },
+    { trade: "Plumbing", type: "concept", name: "KB Plumbing & Heating", url: "https://kb-plumbing-heating.vercel.app/", desc: "Plumbing and heating in Larne." },
+    { trade: "Cleaning", type: "concept", name: "ClassicTouch Cleaning", url: "https://classictouch-nine.vercel.app/", desc: "Airbnb, home and office cleaning in Surbiton." },
+    { trade: "Plumbing", type: "concept", name: "JP Plumbing Kent", url: "https://jp-plumbing-kent.vercel.app/", desc: "Plumbing and bathrooms across Kent." },
+    { trade: "Cleaning", type: "concept", name: "Prime Shine", url: "https://prime-shine-zeta.vercel.app/", desc: "Home cleaning in Watford." },
+    { trade: "Plumbing", type: "concept", name: "Streamline Plumbing Services", url: "https://streamline-plumbing-services.vercel.app/", desc: "Plumbing in Michigan." },
+    { trade: "Cleaning", type: "concept", name: "Less Mess Cleaning", url: "https://less-mess.vercel.app/", desc: "Cleaning in Basildon, Chelmsford and Southend." },
+    { trade: "Plumbing", type: "concept", name: "The PlumbFather", url: "https://the-plumbfather.vercel.app/", desc: "Plumbing and heating." },
+    { trade: "Wardrobes", type: "concept", name: "Wardrobe Vault UK", url: "https://wardrobe-vault-drab.vercel.app/", desc: "Wardrobes delivered across the UK." },
+    { trade: "Cleaning", type: "concept", name: "Queen Clean", url: "https://queen-clean-ten.vercel.app/", desc: "Domestic and commercial cleaning, North East." },
+    { trade: "Plumbing", type: "concept", name: "OG Plumbing & Drainage", url: "https://og-plumbing-and-drainage.vercel.app/", desc: "Plumbing and drainage in London." },
+    { trade: "Cleaning", type: "concept", name: "Ritz and Glitz Cleaning", url: "https://ritz-and-glitz-cleaning-services.vercel.app/", desc: "Home and office cleaning in Frodsham and Helsby." },
+    { trade: "Plumbing", type: "concept", name: "Kent Plumbing & Drainage", url: "https://kent-plumbing-and-drainage.vercel.app/", desc: "Plumbing and drainage in Dartford." },
+    { trade: "Cleaning", type: "concept", name: "M&G Luxe Cleaning", url: "https://mg-luxe-gamma.vercel.app/", desc: "Cleaning in Bournemouth and Poole." },
+    { trade: "Plumbing", type: "concept", name: "HR Plumbing", url: "https://hr-plumbing.vercel.app/", desc: "Plumbing in Midlothian and Edinburgh." },
+    { trade: "Cleaning", type: "concept", name: "Daniela De Paula Cleaning", url: "https://london-tenancy.vercel.app/", desc: "End of tenancy cleaning in London." },
+    { trade: "Plumbing", type: "concept", name: "ASG Plumbing, Heating & Gas", url: "https://asg-plumbing-heating-gas.vercel.app/", desc: "Plumbing, heating and gas." },
+    { trade: "Cleaning", type: "concept", name: "Fari Cleaning Services", url: "https://fari-cleaning.vercel.app/", desc: "Cleaning and gardens in Dundee." },
+    { trade: "Cleaning", type: "concept", name: "Shellylou Home Services", url: "https://shellylou-home-services.vercel.app/", desc: "Home cleaning in Rugby." },
+    { trade: "Cleaning", type: "concept", name: "SA Clean and Sparkle", url: "https://sa-clean-and-sparkle.vercel.app/", desc: "Serviced accommodation cleaning in Manchester." },
+    { trade: "Cleaning", type: "concept", name: "Housekeeper", url: "https://housekeeper-sigma.vercel.app/", desc: "End of lease cleaning in Western Sydney." },
+    { trade: "Cleaning", type: "concept", name: "Alyse Cleaning", url: "https://alyse-cleaning-five.vercel.app/", desc: "Home cleaning." },
+    { trade: "Cleaning", type: "concept", name: "Voicu & Co Cleaning", url: "https://voicu-co-cleaning.vercel.app/", desc: "Cleaning in Thetford, Norfolk." },
+    { trade: "Cleaning", type: "concept", name: "Cleaning Queens", url: "https://cleaning-queens-1.vercel.app/", desc: "House cleaning in Manchester and Salford." },
+    { trade: "Cleaning", type: "concept", name: "Millie's Cleaners", url: "https://millies-cleaners.vercel.app/", desc: "Cleaning in London and Surrey." },
+    { trade: "Cleaning", type: "concept", name: "FreshStart Cleaning Co.", url: "https://freshstart-demo.vercel.app/", desc: "Home and office cleaning in Wood Green." }
   ];
 
   const portfolio = document.getElementById('fb-website-portfolio');
   if (!portfolio || portfolio.dataset.carouselReady === 'true') return;
   portfolio.dataset.carouselReady = 'true';
 
-  const track    = portfolio.querySelector('.fb-portfolio-track');
-  const previous = portfolio.querySelector('.fb-portfolio-prev');
-  const next     = portfolio.querySelector('.fb-portfolio-next');
-  const current  = portfolio.querySelector('.fb-portfolio-current');
-  const total    = portfolio.querySelector('.fb-portfolio-total');
-  const progress = portfolio.querySelector('.fb-portfolio-progress-bar');
-  const filters  = Array.from(portfolio.querySelectorAll('.fb-portfolio-filter button'));
+  const track   = portfolio.querySelector('.fb-portfolio-track');
+  const filterBar = portfolio.querySelector('.fb-portfolio-filter');
+  const more    = portfolio.querySelector('.fb-portfolio-more');
   if (!track) return;
+
+  const BATCH = 12;   /* divides evenly into 4, 3 and 2 columns */
+  let trade = 'all';
+  let limit = BATCH;
 
   const DESKTOP_WIDTH = 1280;
 
@@ -7740,7 +7741,7 @@ window.FB_CONFIG = {
   track.innerHTML = PROJECTS.map(function (p, i) {
     const isClient = p.type === 'client';
     return (
-      '<article class="fb-portfolio-slide" data-type="' + (isClient ? 'client' : 'concept') + '">' +
+      '<article class="fb-portfolio-slide" data-trade="' + esc(p.trade) + '">' +
         '<a class="fb-slide-link" href="' + esc(p.url) + '" target="_blank" rel="noopener" ' +
           'aria-label="Open the ' + esc(p.name) + ' website in a new tab">' +
           '<div class="fb-project-image-wrap">' +
@@ -7758,7 +7759,7 @@ window.FB_CONFIG = {
           '</div>' +
           '<div class="fb-project-info">' +
             '<span class="fb-project-category' + (isClient ? '' : ' is-concept') + '">' +
-              (isClient ? 'CLIENT WEBSITE' : 'DESIGN CONCEPT') + '</span>' +
+              esc(p.trade.toUpperCase()) + ' · ' + (isClient ? 'CLIENT' : 'CONCEPT') + '</span>' +
             '<h3>' + esc(p.name) + '</h3>' +
             '<p>' + esc(p.desc) + '</p>' +
             '<span class="fb-project-visit">VIEW LIVE SITE ↗</span>' +
@@ -7791,83 +7792,77 @@ window.FB_CONFIG = {
     window.addEventListener('resize', function () { frames.forEach(scaleFrame); });
   }
 
-  /* ONLY LOAD A LIVE SITE WHEN ITS CARD IS ON SCREEN */
+  /* LOAD A LIVE SITE ONLY WHILE ITS CARD IS NEAR THE SCREEN
+     (keeps phones from running dozens of sites at once) */
   function loadFrame(frame) {
     const iframe = frame.querySelector('iframe');
-    if (!iframe || iframe.src) return;
-    iframe.addEventListener('load', function () {
+    if (!iframe || iframe.getAttribute('src')) return;
+    iframe.onload = function () {
+      if (!iframe.getAttribute('src')) return;
       iframe.classList.add('is-loaded');
-      const loading = frame.querySelector('.fb-live-loading');
-      if (loading) loading.remove();
-    }, { once: true });
+    };
     iframe.src = iframe.dataset.src;
+  }
+
+  function unloadFrame(frame) {
+    const iframe = frame.querySelector('iframe');
+    if (!iframe || !iframe.getAttribute('src')) return;
+    iframe.classList.remove('is-loaded');
+    iframe.removeAttribute('src');
+    const fresh = iframe.cloneNode(false);
+    iframe.replaceWith(fresh);
   }
 
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          loadFrame(entry.target);
-          io.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) loadFrame(entry.target);
+        else unloadFrame(entry.target);
       });
-    }, { root: null, rootMargin: '200px' });
+    }, { rootMargin: '150px' });
     frames.forEach(function (f) { io.observe(f); });
   } else {
     frames.forEach(loadFrame);
   }
 
-  /* CAROUSEL */
-  function visibleSlides() {
-    return slides.filter(function (s) { return !s.hidden; });
-  }
-
-  function visibleCount() {
-    if (window.innerWidth <= 600) return 1;
-    if (window.innerWidth <= 850) return 2;
-    return 3;
-  }
-
-  function getStep() {
-    const first = visibleSlides()[0];
-    if (!first) return 1;
-    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
-    return first.getBoundingClientRect().width + gap;
-  }
-
-  function updateCarousel() {
-    const shown = visibleSlides();
-    const count = shown.length;
-    const visible = Math.min(visibleCount(), count || 1);
-    const maxIndex = Math.max(0, count - visible);
-    const index = Math.min(maxIndex, Math.max(0, Math.round(track.scrollLeft / getStep())));
-
-    current.textContent = String(count ? index + 1 : 0).padStart(2, '0');
-    total.textContent = String(count).padStart(2, '0') + (count === 1 ? ' PROJECT' : ' PROJECTS');
-    progress.style.width = (count ? ((index + visible) / count) * 100 : 0) + '%';
-
-    previous.disabled = index <= 0;
-    next.disabled = index >= maxIndex;
-  }
-
-  previous.addEventListener('click', function () { track.scrollBy({ left: -getStep(), behavior: 'smooth' }); });
-  next.addEventListener('click', function () { track.scrollBy({ left: getStep(), behavior: 'smooth' }); });
-  track.addEventListener('scroll', updateCarousel, { passive: true });
-  window.addEventListener('resize', updateCarousel);
-
-  /* FILTER BUTTONS */
-  filters.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      const type = btn.dataset.filter;
-      filters.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-      slides.forEach(function (s) { s.hidden = type !== 'all' && s.dataset.type !== type; });
-      track.scrollTo({ left: 0, behavior: 'auto' });
-      frames.forEach(scaleFrame);
-      updateCarousel();
+  /* TRADE FILTERS + SHOW MORE */
+  function render() {
+    let matched = 0;
+    slides.forEach(function (s) {
+      const match = trade === 'all' || s.dataset.trade === trade;
+      if (match) matched++;
+      s.hidden = !match || matched > limit;
+      const number = s.querySelector('.fb-project-number');
+      if (match) number.textContent = String(matched).padStart(2, '0');
     });
+    more.hidden = matched <= limit;
+    more.textContent = 'SHOW MORE (' + (matched - limit) + ' LEFT)';
+    frames.forEach(scaleFrame);
+  }
+
+  const trades = ['all'].concat(Array.from(new Set(PROJECTS.map(function (p) { return p.trade; }))));
+  trades.forEach(function (t) {
+    const count = t === 'all' ? PROJECTS.length : PROJECTS.filter(function (p) { return p.trade === t; }).length;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = (t === 'all' ? 'ALL' : t.toUpperCase()) + ' (' + count + ')';
+    btn.setAttribute('aria-pressed', String(t === 'all'));
+    if (t === 'all') btn.className = 'is-active';
+    btn.addEventListener('click', function () {
+      trade = t;
+      limit = BATCH;
+      filterBar.querySelectorAll('button').forEach(function (b) {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      render();
+    });
+    filterBar.appendChild(btn);
   });
 
-  updateCarousel();
+  more.addEventListener('click', function () { limit += BATCH; render(); });
+
+  render();
 
 })();
 </script>
@@ -10476,6 +10471,45 @@ window.FB_CONFIG = {
   #fb-website-portfolio .fb-portfolio-slide,
   #fb-website-portfolio .fb-portfolio-arrow,
   #fb-website-portfolio .fb-portfolio-progress-bar { transition:none !important; }
+}
+</style>
+
+<style>
+/* PORTFOLIO GRID: 4 desktop, 3 tablet, 2 mobile */
+html body #fb-website-portfolio [hidden] { display: none !important; }
+html body #fb-website-portfolio .fb-portfolio-track {
+  display: grid !important; grid-auto-flow: row !important; grid-auto-columns: auto !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 16px !important;
+  overflow: visible !important; padding: 8px 0 !important;
+}
+html body #fb-website-portfolio .fb-portfolio-filter { margin: 0 0 14px !important; }
+html body #fb-website-portfolio .fb-live-frame { height: auto !important; aspect-ratio: 4 / 3; }
+html body #fb-website-portfolio .fb-project-image-wrap { padding: 9px !important; }
+html body #fb-website-portfolio .fb-live-badge { left: 15px; bottom: 15px; }
+html body #fb-website-portfolio .fb-project-number { right: 15px !important; bottom: 15px !important; width: 28px !important; height: 28px !important; }
+html body #fb-website-portfolio .fb-project-info { display: block !important; padding: 14px 13px 16px !important; min-height: 0 !important; }
+html body #fb-website-portfolio .fb-project-info h3 { font-size: 15px !important; }
+html body #fb-website-portfolio .fb-portfolio-more {
+  display: block; margin: 18px auto 0; padding: 12px 24px; border: 0; border-radius: 30px;
+  background: #111; color: #FFF; font-family: 'Fragment Mono', monospace; font-size: 10px;
+  letter-spacing: .8px; cursor: pointer;
+}
+html body #fb-website-portfolio .fb-portfolio-disclaimer { margin: 16px 0 0 !important; }
+@media (max-width: 1024px) {
+  html body #fb-website-portfolio .fb-portfolio-track { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 13px !important; }
+}
+@media (max-width: 600px) {
+  html body #fb-website-portfolio .fb-portfolio-track { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
+  html body #fb-website-portfolio .fb-project-image-wrap { padding: 5px !important; }
+  html body #fb-website-portfolio .fb-browser-controls { height: 18px !important; padding: 0 6px; gap: 3px; }
+  html body #fb-website-portfolio .fb-browser-controls i { width: 5px; height: 5px; }
+  html body #fb-website-portfolio .fb-browser-controls span,
+  html body #fb-website-portfolio .fb-live-badge,
+  html body #fb-website-portfolio .fb-project-number,
+  html body #fb-website-portfolio .fb-project-info p { display: none !important; }
+  html body #fb-website-portfolio .fb-project-info { padding: 10px 9px 12px !important; }
+  html body #fb-website-portfolio .fb-project-info h3 { font-size: 13px !important; overflow-wrap: anywhere; }
+  html body #fb-website-portfolio .fb-project-category { font-size: 7.5px; margin-bottom: 5px; }
 }
 </style>
 
